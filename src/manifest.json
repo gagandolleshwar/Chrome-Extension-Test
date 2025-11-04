@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "MailTriage AI",
+  "version": "0.1.0",
+  "description": "Triage your Gmail with AI.",
+  "permissions": ["storage", "scripting", "identity", "tabs"],
+  "host_permissions": ["https://mail.google.com/*", "https://www.googleapis.com/*"],
+  "background": {
+    "service_worker": "src/background/serviceWorker.ts"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["src/content/injectSidebar.ts"]
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html"
+  },
+  "oauth2": {
+    "client_id": "__REPLACE_WITH_OAUTH_CLIENT_ID__.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/gmail.readonly"]
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
